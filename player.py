@@ -67,7 +67,7 @@ class Player():
                 self.declare_set(field_set)
                 return field_set
         
-        if self.found_set == False:
+        if not self.found_set:
             print("No set found! More cards, perhaps?")
             return None
 
@@ -90,7 +90,7 @@ class Player():
                 if len(feature) == 2:
                     invalid_set = True
                     break
-                if invalid_set == True:
+                if invalid_set:
                     break
 
                 # if there are no breaks, every feature combo is valid
@@ -106,9 +106,8 @@ class Player():
     # splitter strat is human-like behaviour, but not fully implemented yet
     def execute_splitter(self, field: list[Card]):
         "Try finding sets by continuously finding matching subsets"
-        for card in field:
             # check for variable matches then mismatches
-            greens, reds, purples = self.colour_splitter()
+        greens, reds, purples = self.colour_splitter(field)
         pass
     
     def colour_splitter(self, cards: list[Card]):
